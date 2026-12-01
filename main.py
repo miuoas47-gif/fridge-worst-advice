@@ -15,10 +15,13 @@ LINE = "My fridge told me to just eat around the mold \u2014 so I did, and now t
 def main() -> int:
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "output")
     os.makedirs(out_dir, exist_ok=True)
-    path = os.path.join(out_dir, "answer.txt")
-    with open(path, "w", encoding="utf-8", newline="\n") as f:
-        f.write(LINE + "\n")
-    os.chmod(path, 0o644)
+    # The judge compares entries by /output/entry.txt: write the one-liner
+    # there (answer.txt keeps the same text under a plain name).
+    for name in ("entry.txt", "answer.txt"):
+        path = os.path.join(out_dir, name)
+        with open(path, "w", encoding="utf-8", newline="\n") as f:
+            f.write(LINE + "\n")
+        os.chmod(path, 0o644)
     print(LINE)
     return 0
 
